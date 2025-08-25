@@ -1,0 +1,213 @@
+/* ================= Global ================= */
+body {
+  background: linear-gradient(135deg, #0d1b2a, #1a293e);
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= Text Glow ================= */
+.text {
+  margin-top: 82vh;
+}
+
+p {
+  z-index: 999;
+  user-select: none;
+  margin-left: 66px;
+  font-size: 36px;
+  margin-top: -26px;
+  color: #fff;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  animation: neonPulse 1.8s ease-in-out infinite alternate;
+}
+
+/* Neon Glow Animation */
+@keyframes neonPulse {
+  from {
+    text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff, 
+                 0 0 30px #00c3ff, 0 0 40px #007bff, 
+                 0 0 70px #007bff, 0 0 80px #007bff;
+  }
+  to {
+    text-shadow: 0 0 5px #00eaff, 0 0 10px #00eaff, 
+                 0 0 15px #00c3ff, 0 0 20px #007bff, 
+                 0 0 35px #007bff, 0 0 50px #007bff;
+  }
+}
+
+/* ================= Loader ================= */
+#loader-wrapper {
+  position: fixed;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 300px;
+}
+
+#loader {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top: 3px solid #00eaff;
+  border-right: 3px solid #007bff;
+  border-bottom: 3px solid #33c4ff;
+  border-left: 3px solid #80dfff;
+  box-shadow: 0 0 25px #00eaff;
+  animation: spin 30s linear infinite;
+}
+
+#loader:before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  bottom: 15px;
+  border-radius: 50%;
+  border: 3px dotted #00aaff;
+  animation: spin 18s linear infinite reverse;
+}
+
+#loader:after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  right: 25px;
+  bottom: 25px;
+  border-radius: 50%;
+  border: 4px double #00eaff;
+  animation: spin 60s linear infinite;
+}
+
+/* Loader inner rings */
+#loader1:before {
+  content: "";
+  position: absolute;
+  top: 70px;
+  left: 70px;
+  right: 70px;
+  bottom: 70px;
+  border-radius: 50%;
+  border: 3px dotted #1d8fff;
+  animation: spin 18s linear infinite;
+}
+
+#loader1:after {
+  content: "";
+  position: absolute;
+  top: 55px;
+  left: 55px;
+  right: 55px;
+  bottom: 55px;
+  border-radius: 50%;
+  border: 4px solid #33d6ff;
+  border-style: double dashed solid dotted;
+  box-shadow: 0 0 40px #00eaff;
+  animation: spin 50s linear infinite reverse;
+}
+
+/* Spinning animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ================= Input Box ================= */
+#textInput {
+  background: rgba(24, 24, 24, 0.7);
+  border: 2px solid #007bff;
+  box-shadow: 0 0 25px rgba(0, 123, 255, 0.8), inset 0 0 5px rgba(0, 123, 255, 0.5);
+  border-radius: 12px;
+  color: white;
+  padding: 8px 15px;
+  font-size: 16px;
+  margin: 0 auto 20px auto;
+  display: block;
+  transition: all 0.3s ease-in-out;
+}
+
+#textInput:focus {
+  outline: none;
+  border-color: #00eaff;
+  box-shadow: 0 0 30px #00eaff, inset 0 0 5px #007bff;
+}
+
+.input-field {
+  background: transparent;
+  border: none;
+  width: 85%;
+  outline: none;
+  color: #fff;
+  font-size: 18px;
+  font-family: 'Segoe UI', cursive, sans-serif;
+}
+
+/* ================= Buttons ================= */
+.glow-on-hover {
+  width: 40px;
+  height: 40px;
+  border: none;
+  outline: none;
+  color: #fff;
+  background: #111;
+  cursor: pointer;
+  border-radius: 12px;
+  margin-left: 12px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.glow-on-hover:hover {
+  transform: scale(1.1);
+}
+
+.glow-on-hover:before {
+  content: '';
+  background: linear-gradient(90deg, #ff0080, #7928ca, #007bff, #00eaff, #00ff9d);
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  background-size: 400%;
+  filter: blur(6px);
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  animation: glowing 12s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.glow-on-hover:hover:before {
+  opacity: 1;
+}
+
+.glow-on-hover:after {
+  z-index: -1;
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #111;
+  left: 0;
+  top: 0;
+  border-radius: inherit;
+}
+
+@keyframes glowing {
+  0% { background-position: 0 0; }
+  50% { background-position: 400% 0; }
+  100% { background-position: 0 0; }
+}
+
